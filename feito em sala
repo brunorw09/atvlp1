@@ -1,0 +1,58 @@
+#include <stdio.h>   // Biblioteca para entrada e saída (printf, scanf)
+#include <stdlib.h>  // Biblioteca padrão (não usada neste código, mas comum em programas maiores)
+
+// Declaração das funções usadas no programa
+void imprime(int vet[], int tam);  // Função que imprime o vetor
+void bolha(int vet[], int tam);    // Função que ordena o vetor com o método Bubble Sort
+
+int main() {
+    int numeros[10];  // Declara um vetor de 10 inteiros
+    int i;            // Variável de controle do loop
+
+    // Loop para receber os 10 números do usuário
+    for(i = 0; i < 10; i++) {
+        printf("Digite um número: ");   // Solicita ao usuário que digite um número
+        scanf("%d", &numeros[i]);       // Armazena o número digitado na posição i do vetor
+    }
+
+    // Exibe o vetor digitado pelo usuário
+    printf("\nVetor digitado:\n");
+    imprime(numeros, 10);  // Chama a função para imprimir o vetor com 10 elementos
+
+    // Ordena o vetor usando o algoritmo Bubble Sort
+    bolha(numeros, 10);
+
+    // Exibe o vetor ordenado
+    printf("\nVetor ordenado:\n");
+    imprime(numeros, 10);  // Imprime novamente, agora com os valores ordenados
+
+    return 0;  // Encerra o programa com sucesso
+}
+
+// Função para imprimir os elementos de um vetor
+void imprime(int vet[], int tam) {
+    int i;
+    for(i = 0; i < tam; i++) {
+        printf("%do número = %d\n", i+1, vet[i]);  // Mostra o índice (1-based) e o valor correspondente
+    }
+}
+
+// Função que implementa o algoritmo Bubble Sort
+void bolha(int vet[], int tam) {
+    int i, j, temp;
+
+    // Loop externo para passar por todos os elementos do vetor
+    for (i = 0; i < tam - 1; i++) {
+
+        // Loop interno para comparar pares de elementos adjacentes
+        for (j = 0; j < tam - i - 1; j++) {
+
+            // Se o elemento atual for maior que o próximo, faz a troca (ordem crescente)
+            if (vet[j] > vet[j+1]) {
+                temp = vet[j];          // Salva o valor atual em temp
+                vet[j] = vet[j+1];      // Atribui o valor do próximo elemento ao atual
+                vet[j+1] = temp;        // Coloca o valor de temp no próximo elemento
+            }
+        }
+    }
+}
